@@ -1,0 +1,47 @@
+[package]
+name = "bincode1-compat"
+version = "0.1.0"
+edition = "2024"
+# 1.85 is the first release that supports edition 2024; the code needs nothing newer.
+rust-version = "1.85"
+description = "Standalone, byte-for-byte compatible implementation of the bincode 1.x default wire format on top of serde"
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+documentation = "https://docs.rs/bincode1-compat"
+repository = "https://github.com/vectorlime/bincode1-compat"
+keywords = ["bincode", "serde", "binary", "serialization", "encoding"]
+categories = ["encoding"]
+exclude = ["/tools", "/.github", "/.claude", "/CLAUDE.md"]
+
+[dependencies]
+serde = "1.0.230"
+
+[dev-dependencies]
+dhat = "0.3.3"
+proptest = "1.12.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_bytes = "0.11.19"
+uuid = { version = "1.29.3", features = ["serde"] }
+
+[lints.rust]
+warnings = "deny"
+unsafe_code = "forbid"
+missing_docs = "deny"
+
+[lints.clippy]
+allow_attributes = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+arithmetic_side_effects = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+
+# The zero-sized-element tests walk millions of elements; optimized tests keep
+# the suite fast. Overflow checks and debug assertions stay enabled.
+[profile.test]
+opt-level = 2

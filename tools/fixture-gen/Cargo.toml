@@ -1,0 +1,19 @@
+# Isolated on purpose: this is the only place where the real bincode is
+# allowed. See README.md in this directory.
+[package]
+name = "fixture-gen"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "MIT OR Apache-2.0"
+
+# An empty table makes this crate its own workspace root, so it can never be
+# pulled into the main crate's dependency graph or lockfile.
+[workspace]
+
+[dependencies]
+bincode = "=1.3.3"
+bincode1-compat = { path = "../.." }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_bytes = "0.11.19"
+uuid = { version = "1.29.3", features = ["serde"] }

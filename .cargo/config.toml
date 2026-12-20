@@ -1,0 +1,3 @@
+# Documentation warnings are errors, locally as well as in CI.
+[build]
+rustdocflags = ["-D", "warnings"]
